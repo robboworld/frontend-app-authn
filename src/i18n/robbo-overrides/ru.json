@@ -40,5 +40,9 @@
   "robbo.header.user.menuDropdownAria": "Дополнительные параметры",
   "robbo.header.user.dashboard": "Панель управления",
   "robbo.header.user.profile": "Профиль",
-  "robbo.header.user.signOut": "Выйти"
+  "robbo.header.user.signOut": "Выйти",
+  "registration.username.suggestion.label": "Свободные варианты:",
+  "invalid.token.error.message": "Эта ссылка для сброса пароля недействительна. Возможно, она уже использовалась. Введите свой адрес электронной почты ниже, чтобы получить новую ссылку.",
+  "login.incorrect.credentials.error.attempts.text.1": "Имя пользователя, адрес электронной почты или пароль неверны. {remainingAttempts, plural, one {Осталась # попытка входа} few {Осталось # попытки входа} many {Осталось # попыток входа} other {Осталось # попытки входа}}, после этого учётная запись будет временно заблокирована.",
+  "login.incorrect.credentials.error.before.account.blocked.text": "нажмите здесь, чтобы сбросить его."
 }
