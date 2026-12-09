@@ -18,6 +18,7 @@ import {
   UnAuthOnlyRoute,
   Zendesk,
 } from './common-components';
+import RobboBackLink from './base-container/components/RobboBackLink';
 import { isAuthStandaloneShellPath } from './data/authStandaloneShell';
 import configureStore from './data/configureStore';
 import {
@@ -54,6 +55,7 @@ const MainAppRoutes = () => {
       })}
     >
       <main id="main">
+        {authStandaloneShell && <RobboBackLink />}
         <Routes>
           <Route path="/" element={<Navigate replace to={updatePathWithQueryParams(REGISTER_PAGE)} />} />
           <Route
