@@ -34,5 +34,6 @@
   "robbo.header.user.dashboard": "Dashboard",
   "robbo.header.user.profile": "Profile",
   "robbo.header.user.signOut": "Sign Out",
-  "forgot.password.email.help.text": "The email address you used to register your account"
+  "forgot.password.email.help.text": "The email address you used to register your account",
+  "robbo.auth.backLink": "Back"
 }

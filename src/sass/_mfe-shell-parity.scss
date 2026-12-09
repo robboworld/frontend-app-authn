@@ -843,3 +843,55 @@
 #paragon-portal-root {
   @include robbo-paragon-focus-rings;
 }
+/* Standalone sign-in / sign-up: «← Назад» text link top-left, the only way back to the site from here
+   (the upstream white logo stays hidden above: white on the light hero background). */
+$robbo-auth-back-link-offset: 1.5rem;
+$robbo-auth-back-link-offset-narrow: 1rem;
+
+.robbo-auth-standalone-shell .robbo-auth-back-link {
+  position: absolute;
+  top: $robbo-auth-back-link-offset;
+  left: $robbo-auth-back-link-offset;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border-radius: 0.375rem;
+  color: #{$robbo-brand-primary-dark};
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: #{$robbo-brand-primary-dark};
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #{$robbo-brand-primary};
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 575.98px) {
+    top: $robbo-auth-back-link-offset-narrow;
+    left: $robbo-auth-back-link-offset-narrow;
+  }
+}
+
+/* Phones (same breakpoint as `.main-content` in _style.scss): the card already has its own padding;
+   the form column's extra 1.5rem left the fields at ~258px of a 346px card. Consent text 12px → 14px. */
+$robbo-auth-consent-font-size-narrow: 0.875rem;
+
+@media (max-width: 464px) {
+  .robbo-auth-standalone-shell .content .authn-logistration .main-content {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .robbo-auth-standalone-shell .form-field--checkbox .pgn__form-label {
+    font-size: $robbo-auth-consent-font-size-narrow;
+  }
+}
