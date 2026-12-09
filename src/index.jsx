@@ -6,6 +6,7 @@ import React, { StrictMode } from 'react';
 import {
   APP_INIT_ERROR, APP_READY, getConfig, initialize, mergeConfig, subscribe,
 } from '@edx/frontend-platform';
+import { getLocale } from '@edx/frontend-platform/i18n';
 import { createRoot } from 'react-dom/client';
 
 import configuration from './config';
@@ -58,6 +59,8 @@ const initYandexMetrika = () => {
 initRobboErrors({ app: 'authn' });
 
 subscribe(APP_READY, () => {
+  // index.html ships lang="en-us"; screen readers and browser translation need the real UI language.
+  document.documentElement.lang = getLocale();
   initYandexMetrika();
   const root = createRoot(document.getElementById('root'));
 
