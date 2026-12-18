@@ -12,6 +12,12 @@ import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet';
 import Skeleton from 'react-loading-skeleton';
 
+import {
+  InstitutionLogistration,
+  PasswordField,
+  RedirectLogistration,
+  ThirdPartyAuthAlert,
+} from '../common-components';
 import ConfigurableRegistrationForm from './components/ConfigurableRegistrationForm';
 import RegistrationFailure from './components/RegistrationFailure';
 import {
@@ -25,29 +31,23 @@ import {
   FORM_SUBMISSION_ERROR,
   TPA_AUTHENTICATION_FAILURE,
 } from './data/constants';
-import getBackendValidations from './data/selectors';
 import {
   mergeRobboRegistrationFieldDescriptions,
   omitRobboHiddenRegistrationFields,
 } from './data/robboRegistrationFields';
+import getBackendValidations from './data/selectors';
 import {
   isFormValid,
   normalizeNameServerErrorMessage,
   normalizePhoneServerErrorMessage,
-  prepareRegistrationPayload,
   normalizeRobboPhoneNumber,
+  prepareRegistrationPayload,
   validatePhoneField,
 } from './data/utils';
 import messages from './messages';
 import {
   EmailField, NameField, PhoneField, UsernameField,
 } from './RegistrationFields';
-import {
-  InstitutionLogistration,
-  PasswordField,
-  RedirectLogistration,
-  ThirdPartyAuthAlert,
-} from '../common-components';
 import { getThirdPartyAuthContext as getRegistrationDataFromBackend } from '../common-components/data/actions';
 import EnterpriseSSO from '../common-components/EnterpriseSSO';
 import ThirdPartyAuth from '../common-components/ThirdPartyAuth';

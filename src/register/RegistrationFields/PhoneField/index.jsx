@@ -1,15 +1,16 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useEffect, useMemo, useRef, useState,
+} from 'react';
 
-import { getLocale } from '@edx/frontend-platform/i18n';
-import { useIntl } from '@edx/frontend-platform/i18n';
+import { getLocale, useIntl } from '@edx/frontend-platform/i18n';
 import { Form, TransitionReplace } from '@openedx/paragon';
 import PropTypes from 'prop-types';
 import PhoneInput from 'react-phone-number-input';
 import en from 'react-phone-number-input/locale/en';
 import ru from 'react-phone-number-input/locale/ru';
 
-import messages from '../../messages';
 import RobboPhoneCountrySelect from './RobboPhoneCountrySelect';
+import messages from '../../messages';
 
 const PHONE_LABELS = { en, ru };
 

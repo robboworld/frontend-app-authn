@@ -1,7 +1,7 @@
 import en from './en.json';
-import ru from './ru.json';
 import enRobbo from './robbo-overrides/en.json';
 import ruRobbo from './robbo-overrides/ru.json';
+import ru from './ru.json';
 
 // Both `en` and locale catalogs are required: `getLocale()` falls back to `en` when the browser
 // locale is English or unsupported; without `en`, `IntlProvider` receives no messages.

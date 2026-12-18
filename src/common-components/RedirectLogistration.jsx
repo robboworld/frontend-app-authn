@@ -10,8 +10,8 @@ import { Navigate } from 'react-router-dom';
 import {
   AUTHN_PROGRESSIVE_PROFILING, RECOMMENDATIONS, REDIRECT,
 } from '../data/constants';
-import { reachYandexGoal } from '../robbo-analytics/yandexMetrika';
 import { setCookie } from '../data/utils';
+import { reachYandexGoal } from '../robbo-analytics/yandexMetrika';
 
 const trimTrailingSlash = (url = '') => url.replace(/\/+$/, '');
 

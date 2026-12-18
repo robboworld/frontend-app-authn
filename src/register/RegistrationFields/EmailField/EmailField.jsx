@@ -6,7 +6,6 @@ import { Alert, Icon } from '@openedx/paragon';
 import { Close, Error } from '@openedx/paragon/icons';
 import PropTypes from 'prop-types';
 
-import { REGISTRATION_FIELD_VALIDATION_DEBOUNCE_MS } from '../../data/constants';
 import validateEmail, { emailRegex } from './validator';
 import { FormGroup } from '../../../common-components';
 import {
@@ -14,6 +13,7 @@ import {
   fetchRealtimeValidations,
   setEmailSuggestionInStore,
 } from '../../data/actions';
+import { REGISTRATION_FIELD_VALIDATION_DEBOUNCE_MS } from '../../data/constants';
 import messages from '../../messages';
 
 /**

@@ -277,9 +277,15 @@ const ConfigurableRegistrationForm = (props) => {
 
 ConfigurableRegistrationForm.propTypes = {
   email: PropTypes.string.isRequired,
-  fieldDescriptions: PropTypes.shape({}),
+  fieldDescriptions: PropTypes.shape({
+    marketingEmailsOptIn: PropTypes.shape({
+      required: PropTypes.bool,
+    }),
+  }),
   fieldErrors: PropTypes.shape({
     country: PropTypes.string,
+    honor_code: PropTypes.string,
+    marketingEmailsOptIn: PropTypes.string,
   }).isRequired,
   formFields: PropTypes.shape({
     country: PropTypes.shape({
