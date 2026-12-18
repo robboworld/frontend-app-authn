@@ -4,9 +4,9 @@ import React, {
 
 import { Icon } from '@openedx/paragon';
 import { ExpandMore } from '@openedx/paragon/icons';
+import classNames from 'classnames';
 import getUnicodeFlagIcon from 'country-flag-icons/unicode';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
 
 const TYPEAHEAD_RESET_MS = 800;
 
@@ -248,6 +248,8 @@ const RobboPhoneCountrySelect = ({
         onFocus={onFocus}
         onKeyDown={handleKeyDown}
         disabled={disabled || readOnly}
+        role="combobox"
+        aria-controls={open ? 'robbo-phone-country-listbox' : undefined}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-activedescendant={
@@ -263,7 +265,7 @@ const RobboPhoneCountrySelect = ({
         <Icon className="robbo-phone-country__arrow" src={ExpandMore} />
       </button>
       {open && (
-        <ul className="robbo-phone-country__menu" role="listbox">
+        <ul id="robbo-phone-country-listbox" className="robbo-phone-country__menu" role="listbox">
           {selectableOptions.map((option, index) => {
             const optionValue = option.value || 'ZZ';
             const isSelected = value ? option.value === value : !option.value;

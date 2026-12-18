@@ -2,14 +2,14 @@ import { snakeCaseObject } from '@edx/frontend-platform';
 
 import { LETTER_REGEX, NUMBER_REGEX } from '../../data/constants';
 import messages from '../messages';
-import validateEmail from '../RegistrationFields/EmailField/validator';
-import validateName from '../RegistrationFields/NameField/validator';
-import validateUsername from '../RegistrationFields/UsernameField/validator';
 import {
   isValidRobboPhoneNumber,
   normalizeRobboPhoneNumber,
   sanitizePhoneInput,
 } from './phoneValidation';
+import validateEmail from '../RegistrationFields/EmailField/validator';
+import validateName from '../RegistrationFields/NameField/validator';
+import validateUsername from '../RegistrationFields/UsernameField/validator';
 
 export { normalizeRobboPhoneNumber, sanitizePhoneInput };
 

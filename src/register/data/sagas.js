@@ -1,6 +1,8 @@
 import { camelCaseObject } from '@edx/frontend-platform';
 import { logError, logInfo } from '@edx/frontend-platform/logging';
-import { call, put, takeEvery, takeLeading } from 'redux-saga/effects';
+import {
+  call, put, takeEvery, takeLeading,
+} from 'redux-saga/effects';
 
 import {
   fetchRealtimeValidationsBegin,

@@ -36,7 +36,7 @@ export const getSuggestionForInvalidEmail = (domain, username) => {
 
   // Robbo: full domains, matched by the name before the dot (gmail before mail, yandex before ya).
   const defaultDomains = ['gmail.com', 'hotmail.com', 'yahoo.com', 'live.com', 'outlook.com', 'mail.ru', 'yandex.ru', 'ya.ru'];
-  //const defaultDomains = ['yahoo', 'aol', 'hotmail', 'live', 'outlook', 'gmail'];
+  // const defaultDomains = ['yahoo', 'aol', 'hotmail', 'live', 'outlook', 'gmail'];
   const suggestion = getLevenshteinSuggestion(domain, COMMON_EMAIL_PROVIDERS);
 
   if (suggestion) {

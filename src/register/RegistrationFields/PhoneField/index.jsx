@@ -1,16 +1,17 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useEffect, useMemo, useRef, useState,
+} from 'react';
 
-import { getLocale } from '@edx/frontend-platform/i18n';
-import { useIntl } from '@edx/frontend-platform/i18n';
+import { getLocale, useIntl } from '@edx/frontend-platform/i18n';
 import { Form, TransitionReplace } from '@openedx/paragon';
 import PropTypes from 'prop-types';
 import PhoneInput from 'react-phone-number-input';
 import en from 'react-phone-number-input/locale/en';
 import ru from 'react-phone-number-input/locale/ru';
 
-import messages from '../../messages';
-import { rewriteRuLeadingEightyNine } from '../../data/phoneValidation';
 import RobboPhoneCountrySelect from './RobboPhoneCountrySelect';
+import { rewriteRuLeadingEightyNine } from '../../data/phoneValidation';
+import messages from '../../messages';
 
 const PHONE_LABELS = { en, ru };
 
@@ -25,9 +26,11 @@ function getPhoneInputLabels() {
  * digits have been entered (react-phone-number-input leaves the field blank
  * without a defaultCountry).
  */
-const RobboPhoneDigitsInput = React.forwardRef(({ value, onChange, onFocus, ...rest }, ref) => {
+const RobboPhoneDigitsInput = React.forwardRef(({
+  value, onChange, onFocus, ...rest
+}, ref) => {
   const inputRef = useRef(null);
-  const displayValue = value ? value : '+';
+  const displayValue = value || '+';
 
   const setRefs = (node) => {
     inputRef.current = node;
