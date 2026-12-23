@@ -34,7 +34,15 @@ jobs:
         node-version-file: '.nvmrc'
 
     - name: Install Dependencies
-      uses: robboworld/openedx-platform/.github/actions/npm-ci@c941483fd883c2084c71d26082f481c68d20b206
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: robboworld/openedx-platform
+        ref: c941483fd883c2084c71d26082f481c68d20b206
+        path: .ci-platform
+        sparse-checkout: /.github/actions/npm-ci/
+        sparse-checkout-cone-mode: false
+        persist-credentials: false
+    - uses: ./.ci-platform/.github/actions/npm-ci
 
     - name: Verify No Uncommitted Package-Lock Changes
       run: make validate-no-uncommitted-package-lock-changes
